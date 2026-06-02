@@ -1,0 +1,24 @@
+#!/bin/sh
+CONF=/etc/retroconsole/retroconsole.conf
+[ -r "$CONF" ] && . "$CONF"
+SPLASH_IMAGE="${SPLASH_IMAGE:-/etc/retroconsole/assets/splash.png}"
+SPLASH_AUDIO="${SPLASH_AUDIO:-/etc/retroconsole/assets/splash.wav}"
+SPLASH_MAX_SECONDS="${SPLASH_MAX_SECONDS:-4}"
+ALSA_DEVICE="${ALSA_DEVICE:-default}"
+
+case "$1" in
+    start)
+        if [ -r "$SPLASH_AUDIO" ] && command -v aplay >/dev/null 2>&1; then
+            aplay -D "$ALSA_DEVICE" "$SPLASH_AUDIO" >/dev/null 2>&1 &
+        fi
+        if [ -r "$SPLASH_IMAGE" ] && command -v fbv >/dev/null 2>&1; then
+            fbv -fic "$SPLASH_IMAGE" >/dev/null 2>&1 &
+            FBV_PID=$!
+        fi
+        sleep "$SPLASH_MAX_SECONDS"
+        [ -n "$FBV_PID" ] && kill "$FBV_PID" >/dev/null 2>&1
+        ;;
+    stop) ;;
+    *) echo "Uso: $0 {start|stop}"; exit 1 ;;
+esac
+exit 0

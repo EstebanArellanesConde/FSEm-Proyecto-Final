@@ -1,0 +1,16 @@
+export PS1='\u@\h:\w# '
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Auto mostrar resultado del mapeo si ya está listo
+if [ -f /home/pi/AUTO-MAPEO-LISTO ]; then
+    clear
+    echo ""
+    echo "================================================"
+    echo "  RESULTADO AUTO-MAPEO MEDNAFEN"
+    echo "================================================"
+    cat /home/pi/RESULTADO.txt
+    echo ""
+    echo "================================================"
+    echo "  Tambien guardado en /home/pi/RESULTADO.txt"
+    echo "================================================"
+fi

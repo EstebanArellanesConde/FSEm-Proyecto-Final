@@ -1,0 +1,54 @@
+#!/bin/sh
+FRONTEND=/usr/bin/retroconsole-frontend
+LOGFILE=/var/log/frontend.log
+PIDFILE=/var/run/retro_frontend.pid
+
+start() {
+    mkdir -p /var/log /var/run
+    : > "$LOGFILE"
+    echo "[$(date)] S99frontend: start" >> "$LOGFILE"
+
+    # Esperar a que esten los dispositivos graficos
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+        if [ -e /dev/fb0 ] && [ -e /dev/dri/card0 ]; then
+            break
+        fi
+        sleep 0.4
+    done
+
+    echo "[$(date)] fb0: $(ls -la /dev/fb0 2>&1)" >> "$LOGFILE"
+    echo "[$(date)] dri: $(ls -la /dev/dri/ 2>&1)" >> "$LOGFILE"
+    echo "[$(date)] dri drivers: $(ls /usr/lib/dri/ 2>&1 | head -5)" >> "$LOGFILE"
+
+    # Variables criticas para SDL2 + KMS/DRM en framebuffer
+    export SDL_VIDEODRIVER=kmsdrm
+    export SDL_RENDER_DRIVER=opengles2
+    export SDL_KMSDRM_REQUIRE_DRM_MASTER=0
+    export LIBGL_DRIVERS_PATH=/usr/lib/dri
+    export EGL_PLATFORM=drm
+
+    # Lanza el frontend en respawn
+    (
+        while true; do
+            echo "[$(date)] launching frontend with env" >> "$LOGFILE"
+            env | grep -E "SDL_|LIBGL|MESA|EGL" >> "$LOGFILE"
+            "$FRONTEND" >> "$LOGFILE" 2>&1
+            echo "[$(date)] frontend exited code=$?" >> "$LOGFILE"
+            sleep 2
+        done
+    ) &
+    echo $! > "$PIDFILE"
+}
+
+stop() {
+    [ -f "$PIDFILE" ] && kill "$(cat "$PIDFILE")" 2>/dev/null
+    pkill -f "$FRONTEND" 2>/dev/null
+    rm -f "$PIDFILE"
+}
+
+case "$1" in
+    start) start ;;
+    stop)  stop ;;
+    *) echo "Uso: $0 {start|stop}"; exit 1 ;;
+esac
+exit 0

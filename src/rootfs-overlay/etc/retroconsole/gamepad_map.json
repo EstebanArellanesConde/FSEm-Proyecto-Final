@@ -1,0 +1,28 @@
+{
+  "_comentario": "Mapeo de botones para el frontend. Indices de boton/eje segun SDL2/pygame.",
+  "_nota_dualsense": "El DualSense via hid-playstation expone botones HID estandar. Estos indices son el punto de partida tipico; usa el modo CALIBRAR del frontend (manten SELECT+START 3s) si algun boton no responde como esperas.",
+
+  "device_name_hint": "DualSense",
+
+  "buttons": {
+    "confirm": 0,
+    "back": 1,
+    "info": 2,
+    "favorite": 3,
+    "page_up": 4,
+    "page_down": 5,
+    "menu": 9,
+    "quit_combo_a": 4,
+    "quit_combo_b": 6
+  },
+
+  "axes": {
+    "horizontal": 0,
+    "vertical": 1,
+    "deadzone": 0.4
+  },
+
+  "hat_enabled": true,
+
+  "_quit_combo_explica": "Mantener page_up + un boton extra cierra el frontend de forma segura (util para depurar). En produccion se puede desactivar."
+}

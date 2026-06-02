@@ -1,0 +1,23 @@
+# RetroConsole - config para Raspberry Pi 4 (FKMS)
+start_file=start4.elf
+fixup_file=fixup4.dat
+kernel=Image
+
+# HDMI forzado activo
+hdmi_force_hotplug=1
+hdmi_drive=2
+hdmi_group=2
+hdmi_mode=82
+
+disable_overscan=1
+gpu_mem=128
+
+# AUDIO HDMI activado
+dtparam=audio=on
+
+# FKMS - el que funciona en esta Pi
+dtoverlay=vc4-fkms-v3d
+max_framebuffers=2
+
+dtoverlay=miniuart-bt
+arm_64bit=1

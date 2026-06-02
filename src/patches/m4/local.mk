@@ -1,0 +1,1 @@
+HOST_M4_CONF_ENV += CFLAGS="-O2 -std=gnu17"

@@ -1,0 +1,21 @@
+# RetroConsole - config 720x480 NTSC (look consola retro)
+start_file=start4.elf
+fixup_file=fixup4.dat
+kernel=Image
+
+# HDMI forzado 720x480 NTSC (look consola clásica)
+hdmi_force_hotplug=1
+hdmi_drive=2
+hdmi_group=2
+hdmi_mode=82
+disable_overscan=1
+gpu_mem=128
+
+# AUDIO HDMI
+dtparam=audio=on
+
+# FKMS gráficos
+dtoverlay=vc4-fkms-v3d
+max_framebuffers=2
+dtoverlay=miniuart-bt
+arm_64bit=1
